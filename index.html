@@ -6,39 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="SDOS, a hobby operating system written from scratch: how to build it, and its source expansions.">
 <title>SDOS - Information</title>
-<style>
-/* The colours are those of the SDOS start menu. */
-:root { color-scheme: dark; }
-body { background: #111; color: #ddd; font: 16px/1.55 Consolas, Menlo, "DejaVu Sans Mono", monospace; max-width: 54rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
-header { border-block: 4px double #666; padding: .8rem 0; margin-bottom: 1.5rem; text-align: center; }
-h1, h2, h3 { color: #fff; line-height: 1.25; margin: 0; }
-h1 { font-size: 1.5rem; }
-h2 { font-size: 1.25rem; border-bottom: 1px solid #444; padding-bottom: .3rem; margin: 3rem 0 1rem; }
-h3 { font-size: 1rem; }
-a { color: #5bbcff; }
-nav a, .links a { margin-right: 1.2rem; }
-img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; border: 1px solid #444; }
-pre { background: #1f1f1f; border-left: 4px solid #0088d8; padding: .7rem .9rem; margin: .5rem 0; overflow-x: auto; font-size: .875rem; }
-code { font: inherit; color: #fff; }
-ol, ul { padding: 0; }
-#steps { padding-left: 1.6rem; }
-#steps > li { margin-bottom: 1.6rem; }
-#expansions { list-style: none; }
-#expansions li { background: #1f1f1f; padding: .9rem; margin-bottom: .7rem; }
-#expansions p { margin: .3rem 0 .6rem; }
-#expansions pre { background: #111; }
-.small { color: #aaa; font-size: .875rem; }
-fieldset { border: 1px solid #444; margin: 0 0 1rem; padding: .6rem .9rem; }
-label { display: inline-block; margin-right: 1.2rem; padding: .2rem 0; cursor: pointer; }
-input { accent-color: #0088d8; width: 1.1em; height: 1.1em; vertical-align: -.15em; }
-button { font: inherit; color: #fff; background: #006eb0; border: 0; padding: .25rem .8rem; cursor: pointer; }
-button:hover { background: #0088d8; }
-:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-/* What needs JavaScript is only shown when it runs. */
-.js { display: none; }
-.has-js .js { display: revert; }
-[hidden] { display: none !important; }
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -52,7 +20,7 @@ It runs in QEMU and on real PCs, from a USB stick.</p>
 <nav>
 <a href="#build">Build SDOS</a>
 <a href="#list">Source expansions</a>
-<a href="https://github.com/SuperDiamondOS/SDOS">Source code</a>
+<a href="project.html?name=SDOS">SDOS source code</a>
 <a href="https://github.com/SuperDiamondOS/SDOS/discussions">Discussions</a>
 </nav>
 
@@ -108,39 +76,39 @@ such as <code>src_expansions/cpython</code>.</p>
 <!-- data-needs: expansions that are built with it. data-folder: only their folder has to be there. data-size: MB of the system partition. -->
 <ul id="expansions">
 <li data-name="cpython" data-note="cpython also needs python3.13 on your PC.">
-<h3>cpython</h3>
+<h3><a href="project.html?name=cpython">cpython</a></h3>
 <p>The real Python 3.13. Your PC needs <code>python3.13</code> to build it.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-cpython">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-cpython/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=cpython">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-cpython">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-cpython/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-cpython.git src_expansions/cpython</code></pre>
 </li>
 <li data-name="openjdk" data-size="512" data-note="The first build of openjdk downloads about 3 GB and takes 10 to 20 minutes or more.">
-<h3>openjdk</h3>
+<h3><a href="project.html?name=openjdk">openjdk</a></h3>
 <p>Java 21 with its compiler. The first build downloads about 3 GB.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=openjdk">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-openjdk.git src_expansions/openjdk</code></pre>
 </li>
 <li data-name="lwjgl" data-needs="openjdk">
-<h3>lwjgl</h3>
+<h3><a href="project.html?name=lwjgl">lwjgl</a></h3>
 <p>Windows, OpenGL, Vulkan and sound for Java games. Needs openjdk.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=lwjgl">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-lwjgl.git src_expansions/lwjgl</code></pre>
 </li>
 <li data-name="linux">
-<h3>linux</h3>
+<h3><a href="project.html?name=linux">linux</a></h3>
 <p>Runs unchanged 64-bit Linux programs, also with windows. It comes without any Linux programs.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-linux">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-linux/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=linux">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-linux">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-linux/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-linux.git src_expansions/linux</code></pre>
 </li>
 <li data-name="mclaunch" data-needs="cpython openjdk lwjgl">
-<h3>mclaunch</h3>
+<h3><a href="project.html?name=mclaunch">mclaunch</a></h3>
 <p>A launcher for Minecraft: Java Edition, which you need to own. Needs cpython, openjdk and lwjgl.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=mclaunch">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-mclaunch.git src_expansions/mclaunch</code></pre>
 </li>
 <li data-name="steam_UNOFFICIAL" data-needs="linux" data-folder="lwjgl">
-<h3>steam_UNOFFICIAL</h3>
+<h3><a href="project.html?name=steam_UNOFFICIAL">steam_UNOFFICIAL</a></h3>
 <p>Starts Valve's Linux client of Steam. Needs linux, and the folder of lwjgl.</p>
-<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL/archive/refs/heads/master.zip">Download ZIP</a></p>
+<p class="links"><a href="project.html?name=steam_UNOFFICIAL">Information and source code</a><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL">GitHub page</a><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL/archive/refs/heads/master.zip">Download ZIP</a></p>
 <pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL.git src_expansions/steam_UNOFFICIAL</code></pre>
 </li>
 </ul>
@@ -150,24 +118,17 @@ such as <code>src_expansions/cpython</code>.</p>
 The Steam expansion is not made, supported or approved by Valve.</p>
 </main>
 
+<script src="common.js"></script>
 <script>
 "use strict";
-const GITHUB = "https://github.com/SuperDiamondOS/";
-const $ = id => document.getElementById(id);
 const list = [...document.querySelectorAll("#expansions li")];
-const clone = name => `git clone ${GITHUB}src-expansion-${name}.git src_expansions/${name}`;
 const words = text => text ? text.split(" ") : [];
-
-function make(tag, text, into, more) {
-    const e = Object.assign(document.createElement(tag), {textContent: text}, more);
-    into.append(e);
-    return e;
-}
 
 // The links and the command of an expansion that the page does not have.
 function fill(li, name, branch) {
     const p = make("p", "", li, {className: "links"}), repo = GITHUB + "src-expansion-" + name;
-    make("a", "Code and README", p, {href: repo});
+    make("a", "Information and source code", p, {href: projectPage(name)});
+    make("a", "GitHub page", p, {href: repo});
     make("a", "Download ZIP", p, {href: `${repo}/archive/refs/heads/${branch}.zip`});
     make("code", clone(name), make("pre", "", li));
 }
@@ -210,23 +171,6 @@ function update() {
     $("note").hidden = !notes.length;
 }
 
-function copyButton(pre) {
-    const code = pre.querySelector("code"), b = document.createElement("button");
-    b.type = "button";
-    b.textContent = "Copy";
-    b.onclick = async () => {
-        try {
-            await navigator.clipboard.writeText(code.textContent);
-            b.textContent = "Copied";
-        } catch {                       // not allowed: select it, so that Ctrl+C works
-            getSelection().selectAllChildren(code);
-            b.textContent = "Press Ctrl+C";
-        }
-        setTimeout(() => b.textContent = "Copy", 2000);
-    };
-    pre.after(b);
-}
-
 for (const li of list) {
     const name = li.dataset.name;
     const label = make("label", "", $("picks"));
@@ -245,7 +189,7 @@ fetch("https://api.github.com/orgs/SuperDiamondOS/repos?per_page=100").then(r =>
         const name = r.name.replace(/^src-expansion-/, "");
         if (name === r.name || list.some(l => l.dataset.name === name)) continue;
         const li = make("li", "", $("expansions"));
-        make("h3", name, li);
+        make("a", name, make("h3", "", li), {href: projectPage(name)});
         make("p", r.description || "New. See its README.", li);
         fill(li, name, r.default_branch);
         copyButton(li.querySelector("pre"));

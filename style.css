@@ -1,0 +1,47 @@
+/* All pages. The colours are those of the SDOS start menu. */
+:root { color-scheme: dark; }
+body { background: #111; color: #ddd; font: 16px/1.55 Consolas, Menlo, "DejaVu Sans Mono", monospace; max-width: 54rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+header { border-block: 4px double #666; padding: .8rem 0; margin-bottom: 1.5rem; text-align: center; }
+h1, h2, h3 { color: #fff; line-height: 1.25; margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; border-bottom: 1px solid #444; padding-bottom: .3rem; margin: 3rem 0 1rem; }
+h3 { font-size: 1rem; }
+a { color: #5bbcff; }
+nav a, .links a { margin-right: 1.2rem; }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; border: 1px solid #444; }
+pre { background: #1f1f1f; border-left: 4px solid #0088d8; padding: .7rem .9rem; margin: .5rem 0; overflow-x: auto; font-size: .875rem; }
+code { font: inherit; color: #fff; }
+ol, ul { padding: 0; }
+#steps { padding-left: 1.6rem; }
+#steps > li { margin-bottom: 1.6rem; }
+#expansions { list-style: none; }
+#expansions li { background: #1f1f1f; padding: .9rem; margin-bottom: .7rem; }
+#expansions p { margin: .3rem 0 .6rem; }
+#expansions pre { background: #111; }
+.small { color: #aaa; font-size: .875rem; }
+fieldset { border: 1px solid #444; margin: 0 0 1rem; padding: .6rem .9rem; }
+label { display: inline-block; margin-right: 1.2rem; padding: .2rem 0; cursor: pointer; }
+input { accent-color: #0088d8; width: 1.1em; height: 1.1em; vertical-align: -.15em; }
+button, .button { font: inherit; color: #fff; background: #006eb0; border: 0; padding: .25rem .8rem; cursor: pointer; }
+button:hover, .button:hover { background: #0088d8; }
+button:disabled { opacity: .6; cursor: default; }
+.button { display: inline-block; padding: .5rem 1rem; margin: 0 .5rem .5rem 0; text-decoration: none; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* What needs JavaScript is only shown when it runs. */
+.js { display: none; }
+.has-js .js { display: revert; }
+[hidden] { display: none !important; }
+/* project.html */
+pre + h3 + pre, pre + button + h3, #needs + h3 { margin-top: 1.5rem; }
+#path { overflow-wrap: anywhere; }
+#files { list-style: none; }
+#files li { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem 1rem; padding: .3rem 0; border-bottom: 1px solid #333; }
+#files li > :first-child { flex: 1 1 14rem; overflow-wrap: anywhere; }
+#files button { font-size: .875rem; }
+article { overflow-wrap: break-word; }
+article h1, article h2 { font-size: 1.15rem; border: 0; margin: 1.8rem 0 .6rem; padding: 0; }
+article h3 { margin: 1.4rem 0 .5rem; }
+article ul, article ol { padding-left: 1.6rem; }
+article table { display: block; overflow-x: auto; border-collapse: collapse; }
+article th, article td { border: 1px solid #444; padding: .3rem .6rem; text-align: left; vertical-align: top; }
+article blockquote { border-left: 4px solid #666; margin-left: 0; padding-left: 1rem; }
