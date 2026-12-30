@@ -1,15 +1,256 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8">
-    <title>SDOS - Information</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="SDOS, a hobby operating system written from scratch: how to build it, and its source expansions.">
+<title>SDOS - Information</title>
+<style>
+/* The colours are those of the SDOS start menu. */
+:root { color-scheme: dark; }
+body { background: #111; color: #ddd; font: 16px/1.55 Consolas, Menlo, "DejaVu Sans Mono", monospace; max-width: 54rem; margin: 0 auto; padding: 1rem 1rem 4rem; }
+header { border-block: 4px double #666; padding: .8rem 0; margin-bottom: 1.5rem; text-align: center; }
+h1, h2, h3 { color: #fff; line-height: 1.25; margin: 0; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.25rem; border-bottom: 1px solid #444; padding-bottom: .3rem; margin: 3rem 0 1rem; }
+h3 { font-size: 1rem; }
+a { color: #5bbcff; }
+nav a, .links a { margin-right: 1.2rem; }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem auto; border: 1px solid #444; }
+pre { background: #1f1f1f; border-left: 4px solid #0088d8; padding: .7rem .9rem; margin: .5rem 0; overflow-x: auto; font-size: .875rem; }
+code { font: inherit; color: #fff; }
+ol, ul { padding: 0; }
+#steps { padding-left: 1.6rem; }
+#steps > li { margin-bottom: 1.6rem; }
+#expansions { list-style: none; }
+#expansions li { background: #1f1f1f; padding: .9rem; margin-bottom: .7rem; }
+#expansions p { margin: .3rem 0 .6rem; }
+#expansions pre { background: #111; }
+.small { color: #aaa; font-size: .875rem; }
+fieldset { border: 1px solid #444; margin: 0 0 1rem; padding: .6rem .9rem; }
+label { display: inline-block; margin-right: 1.2rem; padding: .2rem 0; cursor: pointer; }
+input { accent-color: #0088d8; width: 1.1em; height: 1.1em; vertical-align: -.15em; }
+button { font: inherit; color: #fff; background: #006eb0; border: 0; padding: .25rem .8rem; cursor: pointer; }
+button:hover { background: #0088d8; }
+:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+/* What needs JavaScript is only shown when it runs. */
+.js { display: none; }
+.has-js .js { display: revert; }
+[hidden] { display: none !important; }
+</style>
 </head>
 <body>
-<p>==================================================</p>
-<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[SDOS INFORMATION PAGE]</p>
-<p>==================================================</p>
-<p>&nbsp;</p>
-<p>(theres nothing here. YET.)</p>
-<p>&nbsp;</p>
+<header>
+<h1>[SDOS INFORMATION PAGE]</h1>
+</header>
+
+<main>
+<p>SDOS is a hobby operating system written from scratch: its own boot loader, kernel, drivers, desktop and C compiler.
+It runs in QEMU and on real PCs, from a USB stick.</p>
+
+<nav>
+<a href="#build">Build SDOS</a>
+<a href="#list">Source expansions</a>
+<a href="https://github.com/SuperDiamondOS/SDOS">Source code</a>
+<a href="https://github.com/SuperDiamondOS/SDOS/discussions">Discussions</a>
+</nav>
+
+<img src="desktop.png" width="640" height="480" alt="The SDOS desktop with its start menu open">
+
+<h2 id="build">Build SDOS</h2>
+<p>There is no finished image to download: you build it yourself. You need Linux with <code>apt</code> (Debian, Ubuntu), or
+<a href="https://learn.microsoft.com/windows/wsl/install">WSL</a> on Windows, and 2 GB of free disk space. The first build
+takes about 12 minutes on a laptop.</p>
+
+<form class="js" id="choice">
+<fieldset>
+<legend>For which machine?</legend>
+<label><input type="radio" name="machine" value="x86_64" checked> 64-bit PC</label>
+<label><input type="radio" name="machine" value="i686"> 32-bit PC</label>
+<label><input type="radio" name="machine" value="virt"> ARM in QEMU</label>
+<label><input type="radio" name="machine" value="rpi"> Raspberry Pi 1 B+</label>
+</fieldset>
+<fieldset id="picks">
+<legend>With which expansions? (<a href="#list">what they are</a>)</legend>
+</fieldset>
+</form>
+<p class="js small" id="note" aria-live="polite"></p>
+
+<ol id="steps">
+<li><h3>Install the tools</h3>
+<pre><code id="c-tools">sudo apt update
+sudo apt install git python3 build-essential gcc-multilib nasm dosfstools mtools qemu-system-x86</code></pre></li>
+<li><h3>Download the source code</h3>
+<p class="small">In WSL, stay in your home folder: under <code>/mnt/c</code> the build is much slower.</p>
+<pre><code id="c-get">git clone https://github.com/SuperDiamondOS/SDOS.git sdos
+cd sdos</code></pre></li>
+<li><h3>Build it</h3>
+<pre><code id="c-build">ARCH=x86_64 ./build.sh</code></pre></li>
+<li><h3>Make the disk image</h3>
+<pre><code id="c-image">ARCH=x86_64 ./package.sh --mbr-img</code></pre></li>
+<li><h3>Start it</h3>
+<pre><code id="c-start">ARCH=x86_64 ./qemu.sh</code></pre>
+<p class="small">The first start asks for a root password and a user.</p></li>
+</ol>
+
+<p><a href="https://github.com/SuperDiamondOS/SDOS/blob/master/BUILD.MD">BUILD.MD</a> explains every step, more settings, what
+to do when something fails, and how to start SDOS on a real computer.</p>
+<p><strong>Careful:</strong> writing the image to a USB stick or disk erases everything on it. And do not keep secrets on
+SDOS: it cannot stop a program that attacks it on purpose.</p>
+
+<h2 id="list">Source expansions</h2>
+<p>They add larger things to SDOS and are built together with it. SDOS works without them. All are for 64-bit PCs.</p>
+<p><span class="js">Tick them <a href="#build">above</a> and the commands there include them. </span>To add one by hand, run its command
+in the folder of SDOS. If you download the ZIP instead, unpack it and rename its folder to the name in the command,
+such as <code>src_expansions/cpython</code>.</p>
+
+<!-- data-needs: expansions that are built with it. data-folder: only their folder has to be there. data-size: MB of the system partition. -->
+<ul id="expansions">
+<li data-name="cpython" data-note="cpython also needs python3.13 on your PC.">
+<h3>cpython</h3>
+<p>The real Python 3.13. Your PC needs <code>python3.13</code> to build it.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-cpython">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-cpython/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-cpython.git src_expansions/cpython</code></pre>
+</li>
+<li data-name="openjdk" data-size="512" data-note="The first build of openjdk downloads about 3 GB and takes 10 to 20 minutes or more.">
+<h3>openjdk</h3>
+<p>Java 21 with its compiler. The first build downloads about 3 GB.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-openjdk/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-openjdk.git src_expansions/openjdk</code></pre>
+</li>
+<li data-name="lwjgl" data-needs="openjdk">
+<h3>lwjgl</h3>
+<p>Windows, OpenGL, Vulkan and sound for Java games. Needs openjdk.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-lwjgl/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-lwjgl.git src_expansions/lwjgl</code></pre>
+</li>
+<li data-name="linux">
+<h3>linux</h3>
+<p>Runs unchanged 64-bit Linux programs, also with windows. It comes without any Linux programs.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-linux">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-linux/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-linux.git src_expansions/linux</code></pre>
+</li>
+<li data-name="mclaunch" data-needs="cpython openjdk lwjgl">
+<h3>mclaunch</h3>
+<p>A launcher for Minecraft: Java Edition, which you need to own. Needs cpython, openjdk and lwjgl.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-mclaunch/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-mclaunch.git src_expansions/mclaunch</code></pre>
+</li>
+<li data-name="steam_UNOFFICIAL" data-needs="linux" data-folder="lwjgl">
+<h3>steam_UNOFFICIAL</h3>
+<p>Starts Valve's Linux client of Steam. Needs linux, and the folder of lwjgl.</p>
+<p class="links"><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL">Code and README</a><a href="https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL/archive/refs/heads/master.zip">Download ZIP</a></p>
+<pre><code>git clone https://github.com/SuperDiamondOS/src-expansion-steam_UNOFFICIAL.git src_expansions/steam_UNOFFICIAL</code></pre>
+</li>
+</ul>
+<p class="small" id="more">New ones appear first on <a href="https://github.com/orgs/SuperDiamondOS/repositories?q=src-expansion">GitHub</a>.</p>
+
+<p class="small">The launcher is not an official Minecraft product and not approved by or associated with Mojang or Microsoft.
+The Steam expansion is not made, supported or approved by Valve.</p>
+</main>
+
+<script>
+"use strict";
+const GITHUB = "https://github.com/SuperDiamondOS/";
+const $ = id => document.getElementById(id);
+const list = [...document.querySelectorAll("#expansions li")];
+const clone = name => `git clone ${GITHUB}src-expansion-${name}.git src_expansions/${name}`;
+const words = text => text ? text.split(" ") : [];
+
+function make(tag, text, into, more) {
+    const e = Object.assign(document.createElement(tag), {textContent: text}, more);
+    into.append(e);
+    return e;
+}
+
+// The links and the command of an expansion that the page does not have.
+function fill(li, name, branch) {
+    const p = make("p", "", li, {className: "links"}), repo = GITHUB + "src-expansion-" + name;
+    make("a", "Code and README", p, {href: repo});
+    make("a", "Download ZIP", p, {href: `${repo}/archive/refs/heads/${branch}.zip`});
+    make("code", clone(name), make("pre", "", li));
+}
+
+// Everything that NAME needs comes before it.
+function add(name, order) {
+    const li = list.find(l => l.dataset.name === name);
+    words(li.dataset.needs).forEach(n => add(n, order));
+    if (!order.includes(name)) order.push(name);
+}
+
+const MACHINES = {
+    x86_64: {set: "ARCH=x86_64 ", image: "--mbr-img", start: "ARCH=x86_64 ./qemu.sh", qemu: "qemu-system-x86"},
+    i686: {set: "ARCH=i686 ", image: "--mbr-img", start: "ARCH=i686 ./qemu.sh", qemu: "qemu-system-x86"},
+    virt: {set: "ARCH=arm32 ", image: "--virt-img", start: "./qemu.sh virt", qemu: "qemu-system-arm"},
+    rpi: {set: "ARCH=arm32 BOARD=rpi1b+ ", image: "--rpi-img", start: "./qemu.sh rpi1b+", qemu: "qemu-system-arm"},
+};
+
+function update() {
+    const machine = $("choice").elements.machine.value, m = MACHINES[machine], pc64 = machine === "x86_64";
+    $("picks").disabled = !pc64;
+    const ticked = pc64 ? [...document.querySelectorAll("#picks input:checked")].map(i => i.value) : [];
+    const order = [];
+    ticked.forEach(n => add(n, order));
+    const chosen = list.filter(l => order.includes(l.dataset.name));
+    const folders = [...new Set([...order, ...chosen.flatMap(l => words(l.dataset.folder))])];
+    const size = Math.max(0, ...chosen.map(l => +l.dataset.size || 0));
+
+    $("c-tools").textContent = "sudo apt update\nsudo apt install git python3 build-essential gcc-multilib nasm dosfstools mtools " + m.qemu;
+    $("c-get").textContent = [`git clone ${GITHUB}SDOS.git sdos`, "cd sdos", ...folders.map(clone)].join("\n");
+    $("c-build").textContent = (order.length ? `EXPANSIONS='${order.join(";")}' ` : "") + m.set + "./build.sh";
+    $("c-image").textContent = m.set + (size ? `SDOS_FS_SIZE_MB=${size} ` : "") + "./package.sh " + m.image;
+    $("c-start").textContent = m.start;
+
+    const extra = folders.filter(n => !ticked.includes(n)), notes = chosen.map(l => l.dataset.note).filter(Boolean);
+    if (extra.length) notes.unshift(`Added because your choice needs it: ${extra.join(", ")}.`);
+    if (!pc64) notes.push("The expansions are only for 64-bit PCs.");
+    if (m.qemu === "qemu-system-arm") notes.push("The first ARM build also downloads clang and the ARM libraries.");
+    $("note").textContent = notes.join(" ");
+    $("note").hidden = !notes.length;
+}
+
+function copyButton(pre) {
+    const code = pre.querySelector("code"), b = document.createElement("button");
+    b.type = "button";
+    b.textContent = "Copy";
+    b.onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(code.textContent);
+            b.textContent = "Copied";
+        } catch {                       // not allowed: select it, so that Ctrl+C works
+            getSelection().selectAllChildren(code);
+            b.textContent = "Press Ctrl+C";
+        }
+        setTimeout(() => b.textContent = "Copy", 2000);
+    };
+    pre.after(b);
+}
+
+for (const li of list) {
+    const name = li.dataset.name;
+    const label = make("label", "", $("picks"));
+    make("input", "", label, {type: "checkbox", value: name});
+    label.append(" " + name);
+}
+$("choice").addEventListener("change", update);
+$("choice").addEventListener("submit", e => e.preventDefault());
+document.documentElement.classList.add("has-js");
+update();                               // the browser may remember what was ticked
+document.querySelectorAll("#steps pre, #expansions pre").forEach(copyButton);
+
+// Expansions that are on GitHub but not on this page yet. If GitHub does not answer, the page is complete without them.
+fetch("https://api.github.com/orgs/SuperDiamondOS/repos?per_page=100").then(r => r.ok ? r.json() : []).then(repos => {
+    for (const r of repos) {
+        const name = r.name.replace(/^src-expansion-/, "");
+        if (name === r.name || list.some(l => l.dataset.name === name)) continue;
+        const li = make("li", "", $("expansions"));
+        make("h3", name, li);
+        make("p", r.description || "New. See its README.", li);
+        fill(li, name, r.default_branch);
+        copyButton(li.querySelector("pre"));
+    }
+}).catch(() => {});
+</script>
 </body>
 </html>
