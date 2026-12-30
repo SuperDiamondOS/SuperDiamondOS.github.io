@@ -184,8 +184,8 @@ update();                               // the browser may remember what was tic
 document.querySelectorAll("#steps pre, #expansions pre").forEach(copyButton);
 
 // Expansions that are on GitHub but not on this page yet. If GitHub does not answer, the page is complete without them.
-fetch("https://api.github.com/orgs/SuperDiamondOS/repos?per_page=100").then(r => r.ok ? r.json() : []).then(repos => {
-    for (const r of repos) {
+api("https://api.github.com/orgs/SuperDiamondOS/repos?per_page=100").then(answer => {
+    for (const r of JSON.parse(answer.response)) {
         const name = r.name.replace(/^src-expansion-/, "");
         if (name === r.name || list.some(l => l.dataset.name === name)) continue;
         const li = make("li", "", $("expansions"));

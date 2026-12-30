@@ -19,6 +19,10 @@ selectable for the build commands, add it to the list `expansions` in `index.htm
 `project.html` asks GitHub for the README and the list of files while you look at it. GitHub allows 60 such requests per
 hour from one address; a project takes two. Opening and downloading files does not count.
 
+The answers are kept in the browser, in the table `requests` (`url`, `response`, `created`, `expires`) of the IndexedDB
+database `github-api-cache`. For one hour they are used instead of asking GitHub. After that GitHub is asked again, and if
+it does not answer or the 60 requests are used up, the old answer is shown. Answers older than 30 days are deleted.
+
 ## License
 
 [GNU General Public License v3.0](LICENSE)

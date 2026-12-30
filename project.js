@@ -12,15 +12,18 @@ const raw = path => `https://raw.githubusercontent.com/SuperDiamondOS/${repo}/HE
 const last = path => path.slice(path.lastIndexOf("/") + 1);
 const size = n => n < 1024 ? n + " B" : n < 1 << 20 ? Math.ceil(n / 1024) + " KB" : (n / (1 << 20)).toFixed(1) + " MB";
 
-async function api(path, accept) {
-    const r = await fetch(`https://api.github.com/repos/SuperDiamondOS/${repo}/${path}`, {headers: {Accept: accept}});
-    if (r.ok) return r;
-    if (r.headers.get("X-RateLimit-Remaining") === "0") {
-        const when = new Date(r.headers.get("X-RateLimit-Reset") * 1000).toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
-        throw Error(`GitHub allows only 60 requests per hour from one address. Try again after ${when}, or open the GitHub page.`);
-    }
-    throw Error(r.status === 404 ? "GitHub has no such project." : `GitHub answered with error ${r.status}.`);
+const API = `https://api.github.com/repos/SuperDiamondOS/${repo}/`, TREE = API + "git/trees/HEAD?recursive=1", README = API + "readme";
+
+// Says how old the oldest answer on this page is.
+let oldest = Infinity, anyOld = false;
+function age(answer) {
+    oldest = Math.min(oldest, answer.created);
+    anyOld ||= !!answer.old;
+    $("age").textContent = `As it was on GitHub at ${clock(oldest)}. ` + (anyOld ? "GitHub gives nothing newer right now; you may have used up its 60 requests per hour. " : "");
+    $("fresh").hidden = false;
+    return answer.response;
 }
+
 const reason = e => e instanceof TypeError ? "GitHub cannot be reached." : e.message;
 
 async function load(path) {
@@ -129,7 +132,7 @@ function addPath(path) {
 }
 
 async function loadTree() {
-    const tree = await (await api("git/trees/HEAD?recursive=1", "application/vnd.github+json")).json();
+    const tree = JSON.parse(age(await api(TREE)));
     for (const e of tree.tree) if (e.type === "blob") { files.set(e.path, {size: e.size}); addPath(e.path); }
     addEventListener("hashchange", open);
     open();
@@ -139,7 +142,7 @@ async function loadTree() {
 // ---- information
 
 async function loadReadme(tree) {
-    const html = await (await api("readme", "application/vnd.github.html+json")).text();
+    const html = age(await api(README, "application/vnd.github.html+json"));
     await tree.catch(() => {});
     const doc = new DOMParser().parseFromString(html, "text/html");
     doc.querySelectorAll("script, style, link, meta, base, iframe, object, embed, form, svg").forEach(e => e.remove());
@@ -187,6 +190,7 @@ else {
     $("c-update").textContent = isSdos ? "git pull --ff-only" : `git -C src_expansions/${name} pull --ff-only`;
     document.querySelectorAll("#get ~ pre, #all pre").forEach(copyButton);
     $("project").hidden = false;
+    $("refresh").onclick = () => expire([TREE, README]).catch(() => {}).finally(() => location.reload());
 
     const tree = loadTree();
     tree.catch(e => $("status").textContent = reason(e));
