@@ -32,6 +32,7 @@ button:disabled { opacity: .6; cursor: default; }
 .has-js .js { display: revert; }
 [hidden] { display: none !important; }
 /* project.html */
+section { min-height: 100vh; }          /* room to scroll to it before its files are there */
 pre + h3 + pre, pre + button + h3, #needs + h3 { margin-top: 1.5rem; }
 #path { overflow-wrap: anywhere; }
 #files { list-style: none; }
@@ -45,3 +46,14 @@ article ul, article ol { padding-left: 1.6rem; }
 article table { display: block; overflow-x: auto; border-collapse: collapse; }
 article th, article td { border: 1px solid #444; padding: .3rem .6rem; text-align: left; vertical-align: top; }
 article blockquote { border-left: 4px solid #666; margin-left: 0; padding-left: 1rem; }
+#view video, #view iframe { display: block; width: 100%; border: 1px solid #444; }
+#view iframe { height: 80vh; }
+#view audio { width: 100%; }
+#view > img { margin-left: 0; background: repeating-conic-gradient(#333 0 25%, #222 0 50%) 0 0 / 16px 16px; }
+.font { font-family: shown-font; font-size: 1.6rem; overflow-wrap: anywhere; }
+/* Source code; the names with pl- are GitHub's, in Markdown files. */
+.comment, .pl-c { color: #8fa58f; }
+.string, .pl-s { color: #e8a87c; }
+.number { color: #b5d99c; }
+.key, .pl-k { color: #5bbcff; }
+.meta, .pl-smi, .pl-ent { color: #d3a4ec; }

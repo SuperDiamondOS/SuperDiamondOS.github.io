@@ -93,5 +93,10 @@ async function api(url, accept = "application/vnd.github+json") {
     return entry;
 }
 
-// GitHub is asked again next time. The answers stay, in case it does not give new ones.
-const expire = urls => requests("readwrite", t => urls.forEach(u => t.get(u).onsuccess = e => e.target.result && t.put({...e.target.result, expires: 0})));
+// For everything below the address START, GitHub is asked again next time. The answers stay, in case it does not give new ones.
+const expire = start => requests("readwrite", t => {
+    t.openCursor(IDBKeyRange.bound(start, start + "\uffff")).onsuccess = e => {
+        const c = e.target.result;
+        if (c) { c.update({...c.value, expires: 0}); c.continue(); }
+    };
+});

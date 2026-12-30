@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
 <!-- The README comes from GitHub: nothing in it may run here. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https: blob:; media-src https://raw.githubusercontent.com; frame-src blob:; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
 <title>SDOS - Project</title>
 <link rel="stylesheet" href="style.css">
 <script src="common.js" defer></script>
+<script src="highlight.js" defer></script>
 <script src="project.js" defer></script>
 </head>
 <body>
@@ -49,14 +50,16 @@ changes first and use <code>git pull --no-rebase</code>.</p>
 <h2 id="about">Information</h2>
 <article id="readme"><p>Loading ...</p></article>
 
+<section>
 <h2 id="source">Source code</h2>
 <p id="path"></p>
 <p id="status" role="status">Loading ...</p>
 <ul id="files"></ul>
 <div id="file" hidden>
-<p class="buttons"><button type="button" id="download">Download File</button></p>
-<pre><code id="text"></code></pre>
+<p class="buttons"><button type="button" id="download">Download File</button> <button type="button" id="other" hidden></button></p>
+<div id="view"></div>
 </div>
+</section>
 </div>
 </main>
 </body>
